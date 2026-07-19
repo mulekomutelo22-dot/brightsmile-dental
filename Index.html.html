@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightSmile Dental | Cosmetic &amp; Family Dentist in Windhoek</title>
+<meta name="description" content="Gentle, modern dentistry in Windhoek. Same-week appointments, medical aid accepted, 500+ five-star reviews. Book your consultation with Dr. Amalia Nghipondoka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFCFD;
+    --ink:#0B1B36;
+    --navy:#0F2A5C;
+    --blue:#1E3A8A;
+    --blue-tint:#E8F0FB;
+    --green:#16A34A;
+    --green-dark:#12813C;
+    --muted:#5B6B85;
+    --line:#DEE7F2;
+    --white:#FFFFFF;
+    --radius:14px;
+    --maxw:1120px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+
+  .display{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.12;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:15px;
+    border-radius:10px;border:1px solid transparent;
+    padding:13px 22px;cursor:pointer;
+    transition:background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-go{background:var(--green);color:#fff;box-shadow:0 6px 16px -6px rgba(22,163,74,.55)}
+  .btn-go:hover{background:var(--green-dark);transform:translateY(-1px)}
+  .btn-line{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-line:hover{background:var(--white);border-color:var(--blue)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  /* ---------- Header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,252,253,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{
+    width:32px;height:32px;border-radius:9px;
+    background:var(--navy);color:#fff;
+    display:grid;place-items:center;
+    font-family:'Newsreader',serif;font-size:17px;
+  }
+  .brand-name{font-family:'Newsreader',serif;font-size:19px;color:var(--navy)}
+  .nav{display:none;gap:28px;font-size:14.5px;color:var(--muted)}
+  .nav a:hover{color:var(--navy)}
+  .head-cta{display:none}
+  @media(min-width:880px){
+    .nav{display:flex}
+    .head-cta{display:inline-flex}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding-block:52px 40px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(760px 420px at 78% 8%, var(--blue-tint) 0%, transparent 68%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;gap:38px}
+  @media(min-width:940px){
+    .hero{padding-block:76px 64px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+  }
+  .hero h1{font-size:clamp(38px,6vw,60px);color:var(--navy);margin-top:14px}
+  .hero h1 em{font-style:italic;color:var(--blue)}
+  .hero p.lede{margin-top:18px;font-size:17.5px;color:var(--muted);max-width:46ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .rating{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:var(--muted)}
+  .stars{color:#F0A202;letter-spacing:2px;font-size:15px}
+
+  /* Signature: availability card */
+  .avail{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 22px 44px -28px rgba(15,42,92,.42);
+  }
+  .avail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .avail-title{font-family:'Newsreader',serif;font-size:19px;color:var(--navy)}
+  .pulse{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+  .dot::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;
+    background:rgba(22,163,74,.28);animation:ping 1.9s ease-out infinite;
+  }
+  @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+  .slots{display:grid;gap:10px;margin-top:16px}
+  .slot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 15px;border:1px solid var(--line);border-radius:11px;
+    transition:border-color .16s ease, background-color .16s ease;
+  }
+  .slot:hover{border-color:var(--green);background:#F6FCF8}
+  .slot-day{font-weight:600;font-size:14.5px}
+  .slot-sub{font-size:12.5px;color:var(--muted)}
+  .slot-times{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    font-size:12.5px;font-weight:600;
+    padding:5px 10px;border-radius:7px;
+    background:var(--blue-tint);color:var(--blue);
+  }
+  .chip.gone{background:#F1F4F8;color:#9AA8BC;text-decoration:line-through}
+  .avail-foot{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+
+  /* ---------- Trust strip ---------- */
+  .strip{border-block:1px solid var(--line);background:var(--white)}
+  .strip-in{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:22px;padding-block:26px;text-align:center;
+  }
+  @media(min-width:760px){.strip-in{grid-template-columns:repeat(4,1fr)}}
+  .stat-n{font-family:'Newsreader',serif;font-size:27px;color:var(--navy)}
+  .stat-l{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  /* ---------- Sections ---------- */
+  .sec{padding-block:64px}
+  @media(min-width:860px){.sec{padding-block:88px}}
+  .sec-head{max-width:44ch;margin-bottom:38px}
+  .sec-head.mid{margin-inline:auto;text-align:center}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);color:var(--navy);margin-top:12px}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:16.5px}
+
+  .cards{display:grid;gap:18px}
+  @media(min-width:780px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(15,42,92,.45)}
+  .card-ic{
+    width:42px;height:42px;border-radius:11px;
+    background:var(--blue-tint);color:var(--blue);
+    display:grid;place-items:center;font-size:19px;margin-bottom:16px;
+  }
+  .card h3{font-family:'Newsreader',serif;font-size:20px;color:var(--navy);font-weight:500}
+  .card p{margin-top:9px;color:var(--muted);font-size:15px}
+  .card-note{margin-top:14px;font-size:13px;font-weight:600;color:var(--green)}
+
+  /* ---------- Doctor ---------- */
+  .doc{background:var(--white);border-block:1px solid var(--line)}
+  .doc-grid{display:grid;gap:34px;align-items:center}
+  @media(min-width:900px){.doc-grid{grid-template-columns:.85fr 1.15fr;gap:56px}}
+  .portrait{
+    aspect-ratio:4/5;border-radius:16px;
+    background:linear-gradient(160deg,var(--blue-tint),#CFE0F5);
+    border:1px solid var(--line);
+    display:grid;place-items:center;text-align:center;padding:24px;
+  }
+  .portrait span{font-size:13px;color:var(--blue);font-weight:600}
+  .creds{display:grid;gap:12px;margin-top:24px}
+  .cred{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+  .tick{color:var(--green);font-weight:700;flex-shrink:0}
+
+  /* ---------- Testimonials ---------- */
+  .quotes{display:grid;gap:18px}
+  @media(min-width:820px){.quotes{grid-template-columns:repeat(3,1fr)}}
+  .quote{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;
+  }
+  .quote p{font-family:'Newsreader',serif;font-size:17.5px;color:var(--ink);line-height:1.5;flex:1}
+  .who{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px}
+  .who strong{display:block;color:var(--navy);font-weight:600}
+  .who span{color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin-inline:auto}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa summary{
+    cursor:pointer;list-style:none;
+    padding:20px 40px 20px 0;position:relative;
+    font-weight:600;font-size:16.5px;color:var(--navy);
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::after{
+    content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    font-size:22px;font-weight:400;color:var(--blue);transition:transform .2s ease;
+  }
+  .qa[open] summary::after{content:"–"}
+  .qa-body{padding:0 0 22px;color:var(--muted);font-size:15.5px;max-width:62ch}
+
+  /* ---------- Final CTA ---------- */
+  .final{background:var(--navy);color:#fff;text-align:center;padding-block:76px}
+  .final h2{font-size:clamp(30px,4.4vw,44px);max-width:20ch;margin-inline:auto}
+  .final p{margin-top:16px;color:#B7C7E2;font-size:17px;max-width:48ch;margin-inline:auto}
+  .final-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+
+  /* ---------- Footer ---------- */
+  .foot{background:#081428;color:#93A5C2;padding-block:48px 34px;font-size:14.5px}
+  .foot-grid{display:grid;gap:30px}
+  @media(min-width:780px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+  .foot a:hover{color:#fff}
+  .foot li{margin-bottom:8px}
+  .foot-brand{font-family:'Newsreader',serif;font-size:21px;color:#fff;margin-bottom:12px}
+  .legal{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.11);font-size:13px;text-align:center}
+
+  /* ---------- Mobile call bar (Playbook requirement) ---------- */
+  .callbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  @media(min-width:880px){.callbar{display:none}}
+  body{padding-bottom:82px}
+  @media(min-width:880px){body{padding-bottom:0}}
+
+  :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:4px}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <span class="mark">B</span>
+      <span class="brand-name">BrightSmile Dental</span>
+    </a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#dentist">Your dentist</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-go btn-sm head-cta" href="#book">Book an appointment</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Windhoek &middot; Klein Windhoek</p>
+        <h1 class="display">Dental care that doesn't keep you <em>waiting</em>.</h1>
+        <p class="lede">Gentle, modern dentistry for families and adults in Windhoek. Most patients are seen within the same week, including emergencies.</p>
+        <div class="hero-actions">
+          <a class="btn btn-go" href="#book">Book an appointment</a>
+          <a class="btn btn-line" href="tel:+264811234567">Call 081 123 4567</a>
+        </div>
+        <div class="rating">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span>4.9 out of 5 &middot; 512 Google reviews</span>
+        </div>
+      </div>
+
+      <!-- Signature element -->
+      <aside class="avail" aria-label="Next available appointments">
+        <div class="avail-top">
+          <span class="avail-title">Next available</span>
+          <span class="pulse"><span class="dot"></span> Updated today</span>
+        </div>
+        <div class="slots">
+          <div class="slot">
+            <div>
+              <div class="slot-day">Tomorrow</div>
+              <div class="slot-sub">Check-up &amp; clean</div>
+            </div>
+            <div class="slot-times">
+              <span class="chip gone">08:30</span>
+              <span class="chip">11:00</span>
+              <span class="chip">15:30</span>
+            </div>
+          </div>
+          <div class="slot">
+            <div>
+              <div class="slot-day">Thursday</div>
+              <div class="slot-sub">Consultation</div>
+            </div>
+            <div class="slot-times">
+              <span class="chip">09:00</span>
+              <span class="chip">13:15</span>
+            </div>
+          </div>
+          <div class="slot">
+            <div>
+              <div class="slot-day">Emergency</div>
+              <div class="slot-sub">Pain or broken tooth</div>
+            </div>
+            <div class="slot-times">
+              <span class="chip">Same day</span>
+            </div>
+          </div>
+        </div>
+        <p class="avail-foot">Medical aid accepted &middot; Cash and card welcome</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="strip">
+    <div class="wrap strip-in">
+      <div><div class="stat-n">512</div><div class="stat-l">Google reviews</div></div>
+      <div><div class="stat-n">15+</div><div class="stat-l">Years practising</div></div>
+      <div><div class="stat-n">Same week</div><div class="stat-l">Typical wait time</div></div>
+      <div><div class="stat-n">All major</div><div class="stat-l">Medical aids billed</div></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we do</p>
+        <h2 class="display">Everything your family needs, under one roof.</h2>
+        <p>No referrals across town. Routine care, cosmetic work and orthodontics are all handled here in Windhoek.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-ic">&#9678;</div>
+          <h3>General dentistry</h3>
+          <p>Exams, cleanings, fillings and preventive care that catches problems while they're still small and inexpensive.</p>
+          <p class="card-note">From N$650 &middot; 45 minutes</p>
+        </article>
+        <article class="card">
+          <div class="card-ic">&#10022;</div>
+          <h3>Cosmetic dentistry</h3>
+          <p>Whitening, veneers and bonding. We show you a preview of the result before any work begins.</p>
+          <p class="card-note">Free consultation</p>
+        </article>
+        <article class="card">
+          <div class="card-ic">&#9707;</div>
+          <h3>Orthodontics</h3>
+          <p>Braces and clear aligners for children and adults, with payment plans spread across treatment.</p>
+          <p class="card-note">Payment plans available</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTOR -->
+  <section class="sec doc" id="dentist">
+    <div class="wrap doc-grid">
+      <div class="portrait"><span>Photograph of Dr. Nghipondoka<br>in the practice</span></div>
+      <div>
+        <p class="eyebrow">Your dentist</p>
+        <h2 class="display" style="font-size:clamp(28px,4vw,40px);color:var(--navy);margin-top:12px">Dr. Amalia Nghipondoka</h2>
+        <p style="margin-top:16px;color:var(--muted);font-size:16.5px">Dr. Nghipondoka has practised in Windhoek for over fifteen years. Her approach is unhurried: she explains what she sees, what it will cost, and what happens if you wait, before anyone picks up an instrument.</p>
+        <div class="creds">
+          <div class="cred"><span class="tick">&#10003;</span><span>Registered with the Health Professions Councils of Namibia</span></div>
+          <div class="cred"><span class="tick">&#10003;</span><span>Postgraduate training in restorative and cosmetic dentistry</span></div>
+          <div class="cred"><span class="tick">&#10003;</span><span>Digital X-rays &mdash; roughly 80% less radiation than film</span></div>
+          <div class="cred"><span class="tick">&#10003;</span><span>Sedation options for anxious and first-time patients</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head mid">
+        <p class="eyebrow">Patient reviews</p>
+        <h2 class="display">What people say afterwards.</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <p>&ldquo;I avoided dentists for nine years. She talked me through every step and I genuinely felt nothing. I've been back twice since.&rdquo;</p>
+          <figcaption class="who"><strong>Tulonga S.</strong><span>Cleaning and two fillings</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;Cracked a molar on a Sunday. They saw me Monday morning and billed my medical aid directly. No fuss at all.&rdquo;</p>
+          <figcaption class="who"><strong>Marius V.</strong><span>Emergency appointment</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>&ldquo;My daughter actually asks when her next visit is. That alone tells you what the place is like.&rdquo;</p>
+          <figcaption class="who"><strong>Ndapewa H.</strong><span>Family check-ups</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head mid">
+        <p class="eyebrow">Before you book</p>
+        <h2 class="display">Questions we're asked most.</h2>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>Does it hurt?</summary>
+          <div class="qa-body">Most appointments involve no pain at all. We numb thoroughly before anything invasive and check in with you throughout. If you're anxious, tell us when you book and we'll allow extra time and discuss sedation options.</div>
+        </details>
+        <details class="qa">
+          <summary>Do you take medical aid?</summary>
+          <div class="qa-body">Yes. We bill all major Namibian medical aids directly, so you usually pay only the shortfall on the day. Bring your card and ID to your first visit and we'll confirm your cover before treatment starts.</div>
+        </details>
+        <details class="qa">
+          <summary>How soon can I be seen?</summary>
+          <div class="qa-body">Routine appointments are typically available within the same week. If you're in pain or have broken a tooth, call us and we will find you a slot the same day wherever possible.</div>
+        </details>
+        <details class="qa">
+          <summary>What does a first visit cost?</summary>
+          <div class="qa-body">A standard examination starts at N$650 and takes about 45 minutes, including X-rays where needed. You'll receive a written treatment plan with costs before you commit to anything further.</div>
+        </details>
+        <details class="qa">
+          <summary>Do you treat children?</summary>
+          <div class="qa-body">Yes, from age three. Early visits are short and deliberately uneventful, so children get comfortable with the room and the chair long before they ever need treatment.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="book">
+    <div class="wrap">
+      <h2 class="display">Ready to sort your smile out?</h2>
+      <p>Book online in under a minute, or call us and speak to someone at the practice directly.</p>
+      <div class="final-actions">
+        <a class="btn btn-go" href="#book">Book an appointment</a>
+        <a class="btn btn-ghost" href="tel:+264811234567">Call 081 123 4567</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">BrightSmile Dental</div>
+        <p>Sanlam Centre, Independence Avenue<br>Klein Windhoek, Windhoek, Namibia</p>
+        <p style="margin-top:12px"><a href="tel:+264811234567">081 123 4567</a><br><a href="mailto:hello@brightsmile.na">hello@brightsmile.na</a></p>
+      </div>
+      <div>
+        <h4>Opening hours</h4>
+        <ul>
+          <li>Monday &ndash; Friday &nbsp; 08:00 &ndash; 17:00</li>
+          <li>Saturday &nbsp; 08:30 &ndash; 12:30</li>
+          <li>Sunday &nbsp; Emergencies only</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#dentist">Your dentist</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">&copy; 2026 BrightSmile Dental. Concept design.</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-line btn-sm" href="tel:+264811234567">Call now</a>
+  <a class="btn btn-go btn-sm" href="#book">Book</a>
+</div>
+
+</body>
+</html>
